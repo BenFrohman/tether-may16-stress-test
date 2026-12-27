@@ -20,4 +20,23 @@ jobs:
           build: false
           use-github-cache: true
           use-mathlib-cache: true
-      - run: bash scripts/verify-lock.sh
+      - name: Truth Gate verification
+        run: |
+          set -o pipefail
+          mkdir -p cert-out
+          bash scripts/verify-lock.sh 2>&1 | tee cert-out/truth-gate.txt
+          lake env lean AxiomAudit.lean > cert-out/truth-gate-axioms.txt
+          python3 - <<'PY' | tee -a cert-out/truth-gate.txt
+          import json
+          lock = json.load(open("truth-gate.lock.json"))
+          print("lock approver:", lock.get("approver"))
+          print("lock approval_status:", lock.get("approval_status"))
+          print("lock paper_sha256:", lock.get("paper_sha256"))
+          print("lock toolchain:", lock.get("toolchain"))
+          PY
+      - name: Upload Truth Gate log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: truth-gate-log
+          path: cert-out/

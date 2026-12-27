@@ -30,7 +30,7 @@ def formal_claim : Prop :=
 
 /--
 Transcription of Theorem 1. Paper file: `paper/main.tex`, section "Machine-checked core".
-Paper sha256: c4ff9ec3f5a27a93e66209de63da9f86c17ed2e8ad9830a35b9ba7f0460c61e2
+Paper sha256: dda24ceccb46335b00fd90bcff4f6a66cc02481ab28de8e30a1eb784e34a8775
 
 Quote:
 (i) "In a real inner product space, with Π_u v = v - (⟨v,u⟩/‖u‖²) u and

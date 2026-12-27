@@ -1,0 +1,17 @@
+tether-may16-stress-test
+Copyright (c) 2026 Benjamin Stanley Frohman
+ORCID: https://orcid.org/0009-0006-7068-3718
+
+Author: Benjamin Stanley Frohman, Independent Researcher, Texas, United States
+Repository: https://github.com/BenFrohman/tether-may16-stress-test
+DOI: https://doi.org/10.5281/zenodo.25673804 (version 1.0.0)
+
+Licensing
+---------
+This repository, including the Lean sources, build configuration, scripts and the
+paper in paper/, is licensed under the MIT License (see LICENSE).
+
+Third-party components
+----------------------
+The Lean development depends on Mathlib (leanprover-community/mathlib4, rev v4.26.0)
+and its dependencies, which are distributed under the Apache License, Version 2.0.

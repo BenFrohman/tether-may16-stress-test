@@ -17,7 +17,38 @@ jobs:
           build: false
           use-github-cache: true
           use-mathlib-cache: true
-      - run: bash scripts/verify-lock.sh
+      - name: Build, lock verification and axiom audit
+        run: |
+          set -o pipefail
+          mkdir -p cert-out
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "lean-toolchain: $(cat lean-toolchain)"
+            echo "lean --version: $(lean --version)"
+            echo "lake --version: $(lake --version)"
+          } | tee cert-out/environment.txt
+          bash scripts/verify-lock.sh 2>&1 | tee cert-out/build.log
+          lake env lean AxiomAudit.lean > cert-out/axioms.txt
+          cat cert-out/axioms.txt
+      - name: Scan tracked Lean sources for sorry/admit/native_decide/axiom
+        run: |
+          set -o pipefail
+          mkdir -p cert-out
+          hits=0
+          for f in $(git ls-files '*.lean'); do
+            if grep -nE '\b(sorry|admit|native_decide)\b|^[[:space:]]*axiom\b' "$f"; then hits=1; fi
+          done
+          if grep -nE "declaration uses .sorry.|sorryAx" cert-out/build.log; then hits=1; fi
+          if [ "$hits" -ne 0 ]; then echo "SORRY SCAN FAIL" | tee cert-out/sorry-scan.txt; exit 1; fi
+          echo "SORRY SCAN PASS: no sorry, admit, native_decide or axiom in $(git ls-files '*.lean' | wc -l) tracked Lean files or the build log" | tee cert-out/sorry-scan.txt
+      - name: Kernel replay of every built module (lean4checker, pinned toolchain)
+        run: bash scripts/kernel-replay.sh
+      - name: Upload build, sorry-scan, axiom-audit and kernel-replay certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-ci-certificates
+          path: cert-out/
 
   checks:
     name: Tests and citation checks
@@ -37,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern poppler-utils
       - name: Compile
         working-directory: paper
         run: |
@@ -46,3 +77,18 @@ jobs:
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory=/tmp/tex main.tex
           pdflatex -halt-on-error -interaction=nonstopmode -output-directory=/tmp/tex main.tex
           ! grep -E "undefined (references|citations)" /tmp/tex/main.log
+      - name: Check version, date and DOI printed in the PDF
+        run: |
+          mkdir -p cert-out
+          cp /tmp/tex/main.pdf cert-out/main.pdf
+          pdftotext cert-out/main.pdf cert-out/main.txt
+          for s in "Version 1.0.0" "December 26, 2026" "10.5281/zenodo.25673804"; do
+            grep -qF "$s" cert-out/main.txt && echo "PDF PRINTS: $s" || { echo "PDF MISSING: $s"; exit 1; }
+          done
+          if grep -niE "not a proof" cert-out/main.txt; then echo "banner found"; exit 1; fi
+          echo "PDF CHECK PASS: no banners"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-pdf
+          path: cert-out/

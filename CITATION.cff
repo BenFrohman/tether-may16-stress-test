@@ -7,6 +7,7 @@ authors:
     given-names: "Benjamin Stanley"
     orcid: "https://orcid.org/0009-0006-7068-3718"
 version: "1.0.0"
+doi: "10.5281/zenodo.25673804"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/BenFrohman/tether-may16-stress-test"
@@ -16,3 +17,14 @@ keywords:
   - Navier-Stokes
   - Lean 4
   - metriplectic
+preferred-citation:
+  type: article
+  title: "A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026: Degeneracy, Scaling, and What Form B Would Give"
+  authors:
+    - family-names: Frohman
+      given-names: "Benjamin Stanley"
+      orcid: "https://orcid.org/0009-0006-7068-3718"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25673804"
+  url: "https://doi.org/10.5281/zenodo.25673804"

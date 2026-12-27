@@ -20,11 +20,13 @@ lake exe cache get
 bash scripts/verify-lock.sh             # build, then axiom audit of 31 theorems
 ```
 
-Lean 4.26.0 with Mathlib v4.26.0. No `sorry`, no added axioms. `Semantics.lean` states Theorem 1 of the paper independently (`paper_claim`) and proves it equivalent to `formal_claim`. The author's review of that transcription is recorded as pending in `truth-gate.lock.json`.
+Lean 4.26.0 with Mathlib v4.26.0. No `sorry`, no added axioms. `Semantics.lean` states Theorem 1 of the paper independently (`paper_claim`) and proves it equivalent to `formal_claim`. Benjamin Stanley Frohman approved that transcription on December 26, 2026, as recorded in `truth-gate.lock.json`.
 
 ## Citation
 
-Citation metadata is in [`CITATION.cff`](CITATION.cff). Zenodo DOI: pending first deposit.
+Citation metadata is in [`CITATION.cff`](CITATION.cff). Version 1.0.0 is archived on Zenodo under DOI [10.5281/zenodo.25673804](https://doi.org/10.5281/zenodo.25673804).
+
+Benjamin Stanley Frohman, *A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026: Degeneracy, Scaling, and What Form B Would Give*, version 1.0.0, December 26, 2026. DOI: [10.5281/zenodo.25673804](https://doi.org/10.5281/zenodo.25673804).
 
 ```bibtex
 @software{frohman_tether_may16_2026,
@@ -32,7 +34,8 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff). Zenodo DOI: pending firs
   title   = {A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026},
   year    = {2026},
   version = {1.0.0},
-  url     = {https://github.com/BenFrohman/tether-may16-stress-test}
+  url     = {https://github.com/BenFrohman/tether-may16-stress-test},
+  doi     = {10.5281/zenodo.25673804}
 }
 ```
 
