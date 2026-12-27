@@ -104,7 +104,13 @@ degeneracy, and zero damping remains.
 bracket \cite{kaufman,morrison}, not a symplectic 2-form; the antisymmetry axiom of Iteration 5
 forces $B=0$. Every $\kappa$, including $0$, gives the same dynamics on $H$, so the axioms of
 exact dynamics and degeneracy do not determine $B$. The Jacobi argument of Iteration 4 relies on
-antisymmetry and does not compute the cyclic sum; Jacobi for the tethered bracket is unsettled.
+antisymmetry and does not compute the cyclic sum. The cyclic sum is now computed on the
+Beltrami family $\omega=u=p\,(\sin z,\cos z,0)+q\,(\cos z,-\sin z,0)$: for the linear functionals with
+variations $(\sin z,\cos z,0)$, $(\cos z,-\sin z,0)$ and their sum, at $\kappa=1$ and $p=q=1$ the Jacobi
+cyclic sum of the tethered bracket equals $32\pi^3\ne0$, and it is nonzero for every $\kappa\ne0$
+(Lean \texttt{jacobiatorT\_\allowbreak counterexample}, \texttt{jacobiatorT\_\allowbreak counterexample\_\allowbreak of\_\allowbreak kappa\_\allowbreak ne\_\allowbreak zero}).
+So the Jacobi identity for the tethered bracket fails. This computation is on the family with the
+classical Lie--Poisson part vanishing there; it does not classify other brackets.
 $\Pi_u$ is an $L^2$ projection: it gives neither pointwise orthogonality to $u$ nor orthogonality
 to $\omega$ (helicity need not vanish).
 
@@ -179,7 +185,18 @@ $\partial_tu+(u\cdot\nabla)u+\nabla p=\nu\Delta u-\kappa\|\omega\|_\infty u$, $\
 Then the enstrophy is nonincreasing and the solution extends to all times.
 \end{proposition}
 \begin{proof}
-The vorticity equation gains $-\kappa M\omega$. Since $\|\nabla u\|_2=\|\omega\|_2$,
+The vorticity equation gains $-\kappa M\omega$. Pointwise,
+$|\omega\cdot((\omega\cdot\nabla)u)|\le|\omega|^2\,\|\nabla u\|_F$, where $\|\cdot\|_F$ is the
+Frobenius norm, by Cauchy--Schwarz on the nine entries of $\nabla u$. Since $|\omega|\le M$,
+integrating and applying the $L^2$ Cauchy--Schwarz inequality gives
+\[
+\int\omega\cdot(\omega\cdot\nabla)u
+\le M\,\|\omega\|_2\,\|\nabla u\|_2 .
+\]
+For a smooth divergence-free field on $\T^3$, $\|\nabla u\|_2=\|\omega\|_2$: on the Fourier side
+this is Lagrange's identity $|k\times\hat u(k)|^2+|k\cdot\hat u(k)|^2=|k|^2|\hat u(k)|^2$ with
+$k\cdot\hat u(k)=0$, summed by Parseval. Hence the stretching integral is at most
+$M\|\omega\|_2^2$, with no $L^\infty$ Calder\'on--Zygmund bound, and
 \[
 \tfrac12\tfrac{d}{dt}\|\omega\|_2^2
 =\int\omega\cdot(\omega\cdot\nabla)u-\nu\|\nabla\omega\|_2^2-\kappa M\|\omega\|_2^2
@@ -189,8 +206,29 @@ Hence $u\in L^\infty_tH^1\cap L^2_tH^2$. In the $H^s$ energy estimates the dampi
 $-\kappa M\|u\|_{\dot H^s}^2\le0$, so the standard Navier--Stokes continuation argument for
 strong solutions applies unchanged \cite{fujitakato,majdabertozzi}.
 \end{proof}
-This proposition is proved here on paper and is not part of the Lean development. It concerns the
-damped system only and says nothing about \eqref{ns}.
+Lean checks the pointwise Frobenius bound, the integrated bound
+$\int\omega\cdot(A\omega)\le M\|\omega\|_2\|A\|_{2,F}$ by $L^2$ Cauchy--Schwarz and its consequence
+$\le M\|\omega\|_2^2$ whenever $\|A\|_{2,F}=\|\omega\|_2$, the real and complex forms of Lagrange's
+identity, and the deduction that the enstrophy is nonincreasing once the enstrophy inequality
+$\tfrac12 E'\le ME-\nu D-\kappa ME$ is given (\texttt{TetherStress/Prop1Tightened.lean}).
+The derivation of that inequality from the damped equation, the Parseval step on $\T^3$ that turns
+Lagrange's identity into $\|\nabla u\|_2=\|\omega\|_2$, and the continuation argument remain on paper.
+The proposition concerns the damped system only and says nothing about \eqref{ns}.
+
+\paragraph{Mollifier commutators.} The log asserts that the mollification commutators are
+$O(\varepsilon^{1/2})$, ``bounded by global energy''. Neither the log nor the earlier text of this
+paper writes the commutator or the norm. For the symmetric averaging mollifier on $2\pi$-periodic
+scalar fields, with global energy read as $\int_0^{2\pi}u^2$, the assertion does not follow from
+$L^2$ energy alone: the modes $\cos(nx)$ have energy $\pi$ for every $n$, while at
+$\varepsilon=\pi/n$ the Reynolds commutator $J_\varepsilon(u^2)-(J_\varepsilon u)^2$ equals
+$1/2$ and the transport commutator $J_\varepsilon(b\,v')-b\,(J_\varepsilon v)'$, with
+$b=\cos(nx)$ and $v=\sin(nx)$, equals $n/2=\pi/(2\varepsilon)$
+(Lean \texttt{reynolds\_\allowbreak commutator\_\allowbreak not\_\allowbreak O\_\allowbreak sqrt\_\allowbreak eps\_\allowbreak of\_\allowbreak energy},
+\texttt{transport\_\allowbreak commutator\_\allowbreak not\_\allowbreak O\_\allowbreak sqrt\_\allowbreak eps\_\allowbreak of\_\allowbreak energy}).
+The Reynolds bound does hold under regularity: if $u$ is $K$-Lipschitz the Reynolds commutator is at
+most $K^2\varepsilon^2$, and if $|u(x)-u(y)|\le K|x-y|^{1/4}$ it is at most $K^2\varepsilon^{1/2}$
+(Lean \texttt{reynolds\_\allowbreak le\_\allowbreak of\_\allowbreak lipschitz}, \texttt{reynolds\_\allowbreak le\_\allowbreak of\_\allowbreak holderQuarter}).
+No corresponding positive bound is claimed here for the transport commutator.
 
 \section{Outlook and reproducibility}
 A hidden conformal symmetry behind the quartic weight is an outlook conjecture only; nothing above

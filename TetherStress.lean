@@ -7,3 +7,6 @@ import TetherStress.Degeneracy
 import TetherStress.Scaling
 import TetherStress.Supercritical
 import TetherStress.FormB
+import TetherStress.Prop1Tightened
+import TetherStress.JacobiSettlement
+import TetherStress.MollifierCommutator
