@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\title{A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026:\\
+Degeneracy, Scaling, and What Form B Would Give}
+\author{Benjamin Stanley Frohman\\
+\small Independent Researcher, Texas, United States\\
+\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A log dated May 16, 2026 builds a ``tether'' correction $B(F,G)$ for the three-dimensional
+incompressible Navier--Stokes equations and derives from it a vorticity bound. We test that
+derivation step by step. The correction is symmetric. When it is degenerate on the energy it
+adds no damping, and in the vorticity variables in which the log writes it the degeneracy
+itself fails. The estimate chain breaks at an $L^\infty$ Calder\'on--Zygmund bound, two
+interpolation inequalities, and the sign of the absorption constant. What survives is exact
+scaling, a conditional statement (if the damping hypothesis called Form B holds, global
+regularity follows), and global regularity for a modified, damped Navier--Stokes system with
+damping $-\kappa\|\omega\|_\infty u$, $\kappa\ge 1$. Core statements are checked in Lean~4
+with Mathlib \cite{lean4,mathlib}.
+\end{abstract}
+
+\section{Source and provenance}
+The object of study is a text headed ``5/16/26 EDITS'', Iterations 1, 2, 4 and 5 of a
+model-assisted refinement cycle. Iteration 3 is absent from the text. The archived file has
+SHA-256
+\begin{center}\small\texttt{6e4cb62dac1762276b1a40107383d372ff2e5e751c9f7ebcbeb6604ac6d32082}.\end{center}
+The date May 16, 2026 is the author's own date for the artifact (user-submitted). Google Drive
+metadata for a document of this title, from which the archived file was exported, reports a
+creation time of May 17, 2026, 3:40:48 PM CDT. A Gmail message carrying screenshots of the
+related Riccati and $\tanh$ material, not this text, has a server receipt time of
+May 21, 2026, 4:58:33 PM CDT. No third party attests to May 16 itself.
+
+\section{Setting and scaling}
+On $\T^3$ or $\R^3$ consider
+\begin{equation}\label{ns}
+\partial_t u+(u\cdot\nabla)u+\nabla p=\nu\Delta u,\qquad \nabla\cdot u=0,\qquad \nu>0,
+\end{equation}
+with vorticity $\omega=\nabla\times u$ \cite{leray,fefferman,majdabertozzi}. Navier--Stokes has the
+exact scaling $u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2t)$,
+$p_\lambda=\lambda^2p(\lambda x,\lambda^2t)$, and viscosity is marginal under it. The tether
+reformulation respects this existing scaling symmetry. What fails in three dimensions is energy
+supercriticality: $\int|u_\lambda|^2=\lambda^{-1}\int|u|^2$ on $\R^3$, so concentration costs
+little energy \cite{tao,ckn}.
+
+The log sets $\Pi_u v=v-\big(\int v\cdot u/\int|u|^2\big)u$,
+\[
+B(F,G)=-\kappa\int|\omega|^2\,\Pi_u\tfrac{\delta F}{\delta\omega}\cdot\Pi_u\tfrac{\delta G}{\delta\omega},
+\qquad M=\|\omega\|_\infty,\qquad b=\int|\omega|^4.
+\]
+
+\section{Machine-checked core}
+\begin{theorem}\label{core}
+(i) In a real inner product space, with $\Pi_u v=v-\frac{\langle v,u\rangle}{\|u\|^2}u$ and
+$B_\kappa(a,c)=-\kappa\langle\Pi_u a,\Pi_u c\rangle$, we have $B_\kappa(a,u)=0$ for all $\kappa,a,u$.
+(ii) If $\kappa>0$ and $\psi$ is not a scalar multiple of $u$, then $B_\kappa(\psi,\psi)<0$.
+(iii) For all $\nu,\lambda,m,u,p$, the residual of $\partial_tu+(u\cdot\nabla)u+\nabla p-\nu\Delta u+m(t)u$
+evaluated on $u_\lambda,p_\lambda$ and $m_\lambda(t)=\lambda^2m(\lambda^2t)$ equals $\lambda^3$ times
+the residual of $u,p,m$ at $(\lambda x,\lambda^2t)$.
+(iv) For every $w:\R^3\to\R^3$ (Euclidean norm on values) with $\sup|w|>0$ and every $C$ there is $\lambda>0$ with
+$C\int|w_\lambda|^4<(\sup|w_\lambda|)^8$, where $w_\lambda(x)=\lambda^2w(\lambda x)$.
+(v) If on $[0,T)$ the function $M$ is differentiable with $M'\le(c-\kappa)M^2$ and $c\le\kappa$,
+then $M(t)\le M(0)$ on $[0,T)$.
+\end{theorem}
+The Lean statement \texttt{paper\_claim} in \texttt{Semantics.lean} transcribes (i)--(v). Part (i)
+uses a constant weight; the weight $|\omega|^2$ does not change (i), and the conclusion of (ii)
+holds with that weight whenever $\Pi_u\psi$ is nonzero somewhere on the support of $\omega$.
+Part (iv) uses Mathlib's conventions for suprema and integrals; its content is for bounded $w$ with
+$|w|^4$ integrable.
+Derivatives in (iii) are Mathlib's total functions, so the identity needs no regularity
+hypothesis; it carries smooth solutions to smooth solutions.
+
+\section{Route A: the degenerate tether}
+\paragraph{Zero damping.} If $B(F,H)=0$ for all $F$, then
+$\{F,H\}_{\mathcal T}=\{F,H\}_{\rm class}$ and the flow is unmodified Navier--Stokes. Any term
+$-\kappa''b$ in a Lyapunov inequality must then come from viscosity or from an external damping
+hypothesis. It cannot come from $B$. The log states this itself in Iteration 2.
+
+\paragraph{Degeneracy in the vorticity variable.} For $H=\frac12\int|u|^2$ one has
+$\delta H/\delta u=u$ but $\delta H/\delta\omega=\psi$, the stream function with
+$\nabla\times\psi=u$ \cite{arnold,arnoldkhesin,marsdenweinstein}. The proof of strict degeneracy
+uses $\Pi_u(u)=0$, so it applies to $\delta/\delta u$, not to the $\delta/\delta\omega$ written in
+$B$. Take $u_1=(\sin z,\cos z,0)$ and $u_2=(0,\sin 2x,\cos 2x)$, which are orthogonal in $L^2$
+with $\nabla\times u_k=k\,u_k$. For $u=u_1+u_2$ we get $\psi=u_1+\tfrac12u_2$,
+$\Pi_u\psi=\tfrac14(u_1-u_2)$ and
+\[
+B(H,H)=-\frac{\kappa}{16}\int_{\T^3}|u_1+2u_2|^2\,|u_1-u_2|^2<0 .
+\]
+So $B(F,H)\equiv0$ is false as written. Writing the correction in velocity variations repairs
+degeneracy, and zero damping remains.
+
+\paragraph{Symmetry, uniqueness, Jacobi.} $B(F,G)=B(G,F)$, so $B$ is a metric (metriplectic)
+bracket \cite{kaufman,morrison}, not a symplectic 2-form; the antisymmetry axiom of Iteration 5
+forces $B=0$. Every $\kappa$, including $0$, gives the same dynamics on $H$, so the axioms of
+exact dynamics and degeneracy do not determine $B$. The Jacobi argument of Iteration 4 relies on
+antisymmetry and does not compute the cyclic sum; Jacobi for the tethered bracket is unsettled.
+$\Pi_u$ is an $L^2$ projection: it gives neither pointwise orthogonality to $u$ nor orthogonality
+to $\omega$ (helicity need not vanish).
+
+\paragraph{Kernel form.} Iteration 5 replaces the pointwise pairing by a double integral against
+a Green-function kernel. A nonlocal pairing is not equal to the local one, and with the weight
+$|\omega(x)|^2$ placed at one point only it is not symmetric in general.
+
+\section{The estimate chain}
+With $S=\int\big(\tfrac12|\omega|^2+\tfrac{\kappa}{4}|\omega|^4\big)$, smooth solutions of
+\eqref{ns} satisfy
+\[
+\frac{dS}{dt}=\int(\omega+\kappa|\omega|^2\omega)\cdot(\omega\cdot\nabla)u
+-\nu\int|\nabla\omega|^2-\nu\kappa\int\Big(|\omega|^2|\nabla\omega|^2+\tfrac12\big|\nabla|\omega|^2\big|^2\Big).
+\]
+The identity holds unconditionally, as does the sign of the viscous term at a spatial maximum of
+$|\omega|$. The following steps do not hold.
+\begin{enumerate}
+\item \textbf{$L^\infty$ Calder\'on--Zygmund.} The log bounds the stretching by
+$C_{CZ}(3)M^2\int|\omega|(1+\kappa|\omega|^2)$ with $C_{CZ}(3)\le2.598$. The map
+$\omega\mapsto\nabla u$ is not bounded on $L^\infty$ \cite{steinsi,steinha}; the Beale--Kato--Majda
+argument uses a logarithmic inequality for this reason \cite{bkm,kozono}.
+\item \textbf{The $M^8$ remainder.} Young's inequality gives $CM^2b^{3/4}\le\delta b+C_\delta M^8$.
+Bootstrapping $M^8$ assumes the quantity to be bounded. Under concentration on $\R^3$,
+$M^8\sim\lambda^{16}$, $b\sim\lambda^5$ (Theorem~\ref{core}(iv)), and the stretching and
+dissipation terms in $dS/dt$ (quartic part) scale like $\lambda^7$. A constant-coefficient term
+$-\kappa''b$ is two powers below them.
+\item \textbf{Iteration 2 interpolation.} $M\le C_{GN}b^{3/8}\|\nabla\omega\|_2^{1/2}+C$: the
+first term has degree 2 in $\omega$ and $M$ has degree 1, so without the added constant it fails for
+small amplitude. With a fixed constant it still fails: under $\omega\mapsto\lambda\omega(\lambda x)$,
+$M\sim\lambda$ while the first term is $\sim\lambda^{5/8}$ (both checked in Lean).
+\item \textbf{Iteration 4 interpolation.}
+$\|f\|_\infty\le C\|f\|_4^{3/4}\|\nabla f\|_2^{1/4}+C'\|f\|_2$ fails for $f(\lambda x)$ as
+$\lambda\to\infty$, since the right side decays. No choice of exponents repairs it:
+$H^1\cap L^4$ does not embed in $L^\infty$ in three dimensions \cite{adams,nirenberg}.
+The exponent inequality is checked in Lean; the choice of a smooth bump $f$ is the standard step.
+\item \textbf{Absorption constant.} With $\kappa=C_{CZ}$ and $C'_{\rm abs}=4C_{CZ}$, the log's
+$\kappa''=\tfrac12\kappa-C'_{\rm abs}=-\tfrac72C_{CZ}<0$. At $2.598$ this is $-9.093$, against the
+stated $\kappa''\ge0.312$.
+\item \textbf{Riccati step.} $M'\le CM^2-\kappa'''M^4$ is not derived from the inequality for $S$.
+\end{enumerate}
+Viscosity alone gives, by Poincar\'e's inequality on $|\omega|^2$, a negative multiple of
+$\nu b$ up to $+c\nu\big(\int|\omega|^2\big)^2$. That is linear damping with the scaling
+deficit of item 2. A uniform bound on $b$ on finite intervals would itself suffice for regularity
+through the Ladyzhenskaya--Prodi--Serrin criteria \cite{prodi,serrin,lady,ess}; the open step is
+obtaining it.
+
+\paragraph{Local theory.} Local well-posedness in $H^s$, $s>5/2$, and the Beale--Kato--Majda
+criterion are classical \cite{fujitakato,kato,bkm}. The log's sketch omits the parabolic
+smoothing factor in the fixed-point estimate and the logarithmic inequality in the continuation
+step, and for general $H^s$ data $\partial_tu$ is continuous at $t=0$ into $H^{s-2}$, not
+$H^{s-1}$. The pressure formula $p=(-\Delta)^{-1}\nabla\cdot\nabla\cdot(u\otimes u)$ is correct.
+The printed projector $I-\nabla(-\Delta)^{-1}\nabla\cdot$ has the wrong sign; the Leray projector
+is $I+\nabla(-\Delta)^{-1}\nabla\cdot$.
+
+\paragraph{Extensions.} The Euler and MHD claims reuse the same chain and are unsettled; smooth
+Euler regularity is not obtained (see \cite{elgindi} for rough data). No action of the Poincar\'e
+group on the fluid orbit is constructed, and a symmetric $B$ is not a curvature 2-form, so the
+prequantization claim does not follow.
+
+\section{Conditional and modified results}
+\paragraph{Form B.} Neither $-\kappa M^2$ damping nor $\kappa=1$ is derived. Form B is the open
+hypothesis that along solutions of \eqref{ns} one has $M'\le(c-\kappa)M^2$ with $c\le\kappa$, in
+an appropriate one-sided sense. If Form B holds, then global regularity follows: $M(t)\le M(0)$,
+so $\int_0^TM\,dt<\infty$ and \cite{bkm} applies. (The Lean theorem assumes $M$ differentiable
+and takes the continuation criterion as a hypothesis.) Without Form B, adding
+$-\kappa\|\omega\|_\infty u$ to \eqref{ns} produces a different system, modified damped
+Navier--Stokes. For that system the following holds.
+
+\begin{proposition}\label{damped}
+Let $\nu>0$, $\kappa\ge1$, and $u$ a smooth mean-zero solution on $\T^3$ of
+$\partial_tu+(u\cdot\nabla)u+\nabla p=\nu\Delta u-\kappa\|\omega\|_\infty u$, $\nabla\cdot u=0$.
+Then the enstrophy is nonincreasing and the solution extends to all times.
+\end{proposition}
+\begin{proof}
+The vorticity equation gains $-\kappa M\omega$. Since $\|\nabla u\|_2=\|\omega\|_2$,
+\[
+\tfrac12\tfrac{d}{dt}\|\omega\|_2^2
+=\int\omega\cdot(\omega\cdot\nabla)u-\nu\|\nabla\omega\|_2^2-\kappa M\|\omega\|_2^2
+\le(1-\kappa)M\|\omega\|_2^2-\nu\|\nabla\omega\|_2^2\le0 .
+\]
+Hence $u\in L^\infty_tH^1\cap L^2_tH^2$. In the $H^s$ energy estimates the damping contributes
+$-\kappa M\|u\|_{\dot H^s}^2\le0$, so the standard Navier--Stokes continuation argument for
+strong solutions applies unchanged \cite{fujitakato,majdabertozzi}.
+\end{proof}
+This proposition is proved here on paper and is not part of the Lean development. It concerns the
+damped system only and says nothing about \eqref{ns}.
+
+\section{Outlook and reproducibility}
+A hidden conformal symmetry behind the quartic weight is an outlook conjecture only; nothing above
+uses it. The repository builds with \texttt{lake build} on Lean 4.26.0 and Mathlib, uses no
+\texttt{sorry} and no added axioms, and audits the axioms of each theorem in CI:
+\url{https://github.com/BenFrohman/tether-may16-stress-test}. Grok (xAI) assisted with the
+formalization and drafting; it is not an author.
+
+\begin{thebibliography}{99}
+\bibitem{leray} J. Leray, Sur le mouvement d'un liquide visqueux emplissant l'espace, \emph{Acta Math.} \textbf{63} (1934), 193--248.
+\bibitem{fefferman} C. L. Fefferman, Existence and smoothness of the Navier--Stokes equation, in \emph{The Millennium Prize Problems}, Clay Math. Inst., 2006, 57--67.
+\bibitem{fujitakato} H. Fujita and T. Kato, On the Navier--Stokes initial value problem I, \emph{Arch. Rational Mech. Anal.} \textbf{16} (1964), 269--315.
+\bibitem{kato} T. Kato, Nonstationary flows of viscous and ideal fluids in $\R^3$, \emph{J. Funct. Anal.} \textbf{9} (1972), 296--305.
+\bibitem{bkm} J. T. Beale, T. Kato and A. Majda, Remarks on the breakdown of smooth solutions for the 3-D Euler equations, \emph{Comm. Math. Phys.} \textbf{94} (1984), 61--66.
+\bibitem{kozono} H. Kozono and Y. Taniuchi, Limiting case of the Sobolev inequality in BMO, with application to the Euler equations, \emph{Comm. Math. Phys.} \textbf{214} (2000), 191--200.
+\bibitem{prodi} G. Prodi, Un teorema di unicit\`a per le equazioni di Navier--Stokes, \emph{Ann. Mat. Pura Appl.} \textbf{48} (1959), 173--182.
+\bibitem{serrin} J. Serrin, On the interior regularity of weak solutions of the Navier--Stokes equations, \emph{Arch. Rational Mech. Anal.} \textbf{9} (1962), 187--195.
+\bibitem{lady} O. A. Ladyzhenskaya, Uniqueness and smoothness of generalized solutions of the Navier--Stokes equations, \emph{Zap. Nauchn. Sem. LOMI} \textbf{5} (1967), 169--185.
+\bibitem{ess} L. Escauriaza, G. Seregin and V. \v{S}ver\'ak, $L_{3,\infty}$-solutions of the Navier--Stokes equations and backward uniqueness, \emph{Russian Math. Surveys} \textbf{58} (2003), 211--250.
+\bibitem{ckn} L. Caffarelli, R. Kohn and L. Nirenberg, Partial regularity of suitable weak solutions of the Navier--Stokes equations, \emph{Comm. Pure Appl. Math.} \textbf{35} (1982), 771--831.
+\bibitem{tao} T. Tao, Finite time blowup for an averaged three-dimensional Navier--Stokes equation, \emph{J. Amer. Math. Soc.} \textbf{29} (2016), 601--674.
+\bibitem{majdabertozzi} A. J. Majda and A. L. Bertozzi, \emph{Vorticity and Incompressible Flow}, Cambridge University Press, 2002.
+\bibitem{steinsi} E. M. Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton University Press, 1970.
+\bibitem{steinha} E. M. Stein, \emph{Harmonic Analysis}, Princeton University Press, 1993.
+\bibitem{adams} R. A. Adams and J. J. F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Academic Press, 2003.
+\bibitem{nirenberg} L. Nirenberg, On elliptic partial differential equations, \emph{Ann. Scuola Norm. Sup. Pisa} \textbf{13} (1959), 115--162.
+\bibitem{arnold} V. Arnold, Sur la g\'eom\'etrie diff\'erentielle des groupes de Lie de dimension infinie et ses applications \`a l'hydrodynamique des fluides parfaits, \emph{Ann. Inst. Fourier} \textbf{16} (1966), 319--361.
+\bibitem{arnoldkhesin} V. I. Arnold and B. A. Khesin, \emph{Topological Methods in Hydrodynamics}, Springer, 1998.
+\bibitem{marsdenweinstein} J. Marsden and A. Weinstein, Coadjoint orbits, vortices, and Clebsch variables for incompressible fluids, \emph{Physica D} \textbf{7} (1983), 305--323.
+\bibitem{kaufman} A. N. Kaufman, Dissipative Hamiltonian systems: a unifying principle, \emph{Phys. Lett. A} \textbf{100} (1984), 419--422.
+\bibitem{morrison} P. J. Morrison, A paradigm for joined Hamiltonian and dissipative systems, \emph{Physica D} \textbf{18} (1986), 410--419.
+\bibitem{elgindi} T. Elgindi, Finite-time singularity formation for $C^{1,\alpha}$ solutions to the incompressible Euler equations on $\R^3$, \emph{Ann. of Math.} \textbf{194} (2021), 647--727.
+\bibitem{lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{CPP 2020}, ACM, 2020, 367--381.
+\end{thebibliography}
+\end{document}

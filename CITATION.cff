@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+title: "A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026"
+type: software
+authors:
+  - family-names: Frohman
+    given-names: "Benjamin Stanley"
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/BenFrohman/tether-may16-stress-test"
+url: "https://github.com/BenFrohman/tether-may16-stress-test"
+abstract: "Stress test, Lean 4 checks and priority record for the May 16, 2026 Frohmanian Symplectic Tether log."
+keywords:
+  - Navier-Stokes
+  - Lean 4
+  - metriplectic

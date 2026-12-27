@@ -1,0 +1,39 @@
+# tether-may16-stress-test
+
+A stress test of the May 16, 2026 Frohmanian Symplectic Tether log for 3D incompressible Navier–Stokes, with a Lean 4 development, a paper and a dated priority record.
+
+## Results
+
+- `u_λ = λu(λx, λ²t)` is an exact symmetry of Navier–Stokes and the tether reformulation respects it. What fails in 3D is energy supercriticality.
+- The correction `B` is symmetric. Where it is degenerate on the energy it adds no damping; written in vorticity variables, as in the log, degeneracy fails.
+- The estimate chain breaks at the L^∞ Calderón–Zygmund step, both interpolation inequalities and the absorption constant (`κ''` is negative).
+- Neither `-κM²` damping nor `κ = 1` is derived. If Form B holds, then global regularity follows.
+- Without Form B, adding `-κ‖ω‖∞ u` gives modified damped Navier–Stokes, globally regular for `κ ≥ 1` (paper proof).
+
+Full table: [`STRESS_TEST_AUDIT.md`](STRESS_TEST_AUDIT.md). Paper: [`paper/main.pdf`](paper/main.pdf). Dating: [`PRIORITY_CLAIM.md`](PRIORITY_CLAIM.md).
+
+## Verify
+
+```bash
+python3 -m unittest discover -s tests   # archive hash, constants, Beltrami example, lock
+lake exe cache get
+bash scripts/verify-lock.sh             # build, then axiom audit of 31 theorems
+```
+
+Lean 4.26.0 with Mathlib v4.26.0. No `sorry`, no added axioms. `Semantics.lean` states Theorem 1 of the paper independently (`paper_claim`) and proves it equivalent to `formal_claim`. The author's review of that transcription is recorded as pending in `truth-gate.lock.json`.
+
+## Citation
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff). Zenodo DOI: pending first deposit.
+
+```bibtex
+@software{frohman_tether_may16_2026,
+  author  = {Frohman, Benjamin Stanley},
+  title   = {A Stress Test of the Frohmanian Symplectic Tether Log of May 16, 2026},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/BenFrohman/tether-may16-stress-test}
+}
+```
+
+MIT License. Sole author: Benjamin Stanley Frohman. Prepared with assistance from Grok (xAI), which is not an author.
