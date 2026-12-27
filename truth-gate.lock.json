@@ -5,7 +5,7 @@
   "paper_sha256": "43a26a955591bb49b46be9bee92fcf72dde2c718b0976432c034ad246b7b88a7",
   "toolchain": "leanprover/lean4:v4.26.0",
   "theorem_count": 106,
-  "commit": "602bf5f04d663b00f3f3819e16838b41035938ad",
+  "commit": "9ee577e279d426102bfb7ae68db73e071d7cfc90",
   "approver": "Benjamin Stanley Frohman",
   "approval_status": "recorded by Benjamin Stanley Frohman on December 27, 2026",
   "approval_date": "2026-12-27",
