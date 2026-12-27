@@ -5,7 +5,7 @@
   "paper_sha256": "c4ff9ec3f5a27a93e66209de63da9f86c17ed2e8ad9830a35b9ba7f0460c61e2",
   "toolchain": "leanprover/lean4:v4.26.0",
   "theorem_count": 31,
-  "commit": null,
+  "commit": "6b7ab9e2bda8b7e55db93c827aba75b2d008dd8f",
   "approver": null,
   "approval_status": "pending author review of paper_claim"
 }
