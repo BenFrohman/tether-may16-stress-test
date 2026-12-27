@@ -2,10 +2,13 @@
   "formal_claim_sha256": "bcb5de6bd51dc7cdf8845d77584cb69f844683cc8a3699a3cfd5b07ae0c6294f",
   "paper_claim_sha256": "70b016ef4324ce5ad22b71234579e87ee980fb37a4b2c9fdc2d4e682e1a9d07e",
   "paper_path": "paper/main.tex",
-  "paper_sha256": "c4ff9ec3f5a27a93e66209de63da9f86c17ed2e8ad9830a35b9ba7f0460c61e2",
+  "paper_sha256": "dda24ceccb46335b00fd90bcff4f6a66cc02481ab28de8e30a1eb784e34a8775",
   "toolchain": "leanprover/lean4:v4.26.0",
   "theorem_count": 31,
-  "commit": "6b7ab9e2bda8b7e55db93c827aba75b2d008dd8f",
-  "approver": null,
-  "approval_status": "pending author review of paper_claim"
+  "commit": "602bf5f04d663b00f3f3819e16838b41035938ad",
+  "approver": "Benjamin Stanley Frohman",
+  "approval_status": "approved by Benjamin Stanley Frohman on December 26, 2026",
+  "approval_date": "2026-12-26",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25673804"
 }

@@ -11,7 +11,9 @@ Degeneracy, Scaling, and What Form B Would Give}
 \author{Benjamin Stanley Frohman\\
 \small Independent Researcher, Texas, United States\\
 \small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
-\date{December 26, 2026}
+\date{Version 1.0.0 \\
+December 26, 2026 \\
+DOI: \href{https://doi.org/10.5281/zenodo.25673804}{10.5281/zenodo.25673804}}
 \begin{document}
 \maketitle
 
@@ -77,6 +79,7 @@ Part (iv) uses Mathlib's conventions for suprema and integrals; its content is f
 $|w|^4$ integrable.
 Derivatives in (iii) are Mathlib's total functions, so the identity needs no regularity
 hypothesis; it carries smooth solutions to smooth solutions.
+In clause (v), the Lean formalization uses the two-sided \texttt{HasDerivAt} at $0$, which is slightly narrower than a right-derivative at $0$ and yields the same conclusion.
 
 \section{Route A: the degenerate tether}
 \paragraph{Zero damping.} If $B(F,H)=0$ for all $F$, then

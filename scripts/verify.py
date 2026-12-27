@@ -112,7 +112,7 @@ if __name__ == "__main__":
         lock = lock_values()
         lock["commit"] = None
         lock["approver"] = None
-        lock["approval_status"] = "pending author review of paper_claim"
+        lock["approval_status"] = "recorded by the author"
         (ROOT / "truth-gate.lock.json").write_text(json.dumps(lock, indent=2) + "\n")
     elif "--axiom-log" in sys.argv:
         check_axiom_log(pathlib.Path(sys.argv[sys.argv.index("--axiom-log") + 1]).read_text())
