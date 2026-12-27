@@ -31,7 +31,7 @@ Verdict formalized below:
   `transport_commutator_not_O_sqrt_eps_of_energy`: disproved from `L²` energy alone. The
   modes `cos (n x)` have energy `π` for every `n`, while at `ε = π/n` the Reynolds
   commutator equals `1/2` and the transport commutator equals `n/2 = π/(2ε)`.
-* `energySq_cos_scaled`: the same modes rescaled to `H¹` size, `(1/n) cos (n x)`, have
+* `energySq_mode_scaled`: the same modes rescaled to `H¹` size, `(1/n) cos (n x)`, have
   Reynolds commutator `1/(2n²) = ε²/(2π²)`, so `H¹` control is compatible with the bound.
 * `reynolds_le_of_lipschitz`: if `u` is `K`-Lipschitz then the Reynolds commutator is at
   most `K² ε²` (hence `O(ε)` and `O(ε^{1/2})`).

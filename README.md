@@ -17,10 +17,10 @@ Full table: [`STRESS_TEST_AUDIT.md`](STRESS_TEST_AUDIT.md). Paper: [`paper/main.
 ```bash
 python3 -m unittest discover -s tests   # archive hash, constants, Beltrami example, lock
 lake exe cache get
-bash scripts/verify-lock.sh             # build, then axiom audit of 31 theorems
+bash scripts/verify-lock.sh             # build, then axiom audit of 106 theorems
 ```
 
-Lean 4.26.0 with Mathlib v4.26.0. No `sorry`, no added axioms. `Semantics.lean` states Theorem 1 of the paper independently (`paper_claim`) and proves it equivalent to `formal_claim`. Benjamin Stanley Frohman approved that transcription on December 26, 2026, as recorded in `truth-gate.lock.json`.
+Lean 4.26.0 with Mathlib v4.26.0. No `sorry`, no added axioms. `Semantics.lean` independently transcribes (`paper_claim`) Theorem 1 of the paper together with the December 27, 2026 settlements of Proposition 1 (the stretching bound and enstrophy monotonicity for modified damped Navier–Stokes), the tethered-bracket Jacobi identity, and the mollifier commutator bound, and proves it equivalent to `formal_claim`. Benjamin Stanley Frohman recorded that transcription on December 27, 2026, as recorded in `truth-gate.lock.json`.
 
 ## Citation
 

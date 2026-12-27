@@ -9,7 +9,9 @@ import TetherStress
 # Semantics
 
 `formal_claim` states the results through the development's definitions.
-`paper_claim` transcribes Theorem 1 of the paper from Mathlib primitives only.
+`paper_claim` transcribes Theorem 1 of the paper, together with the December 27, 2026
+settlements of Proposition 1, the tethered-bracket Jacobi identity and the mollifier
+commutator bound, from Mathlib primitives only.
 The correspondence is proved clause by clause by unfolding the definitions.
 -/
 

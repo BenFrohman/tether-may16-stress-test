@@ -420,21 +420,3 @@ theorem gradB_directional (κ p q : ℝ) (a b h : ℝ × ℝ) :
 end
 
 end TetherStress
-
-#print axioms TetherStress.Bcoeff_eq_Bpoly
-#print axioms TetherStress.Bintegral_eq_Bcoeff
-#print axioms TetherStress.curl_s1
-#print axioms TetherStress.curl_c1
-#print axioms TetherStress.lie_s1_c1
-#print axioms TetherStress.lie_comb
-#print axioms TetherStress.jacobiatorT_formula
-#print axioms TetherStress.jacobiatorT_example
-#print axioms TetherStress.jacobiatorT_kappa_zero
-#print axioms TetherStress.jacobiatorT_counterexample
-#print axioms TetherStress.jacobiatorT_counterexample_ne_zero
-#print axioms TetherStress.jacobiatorT_counterexample_of_kappa_ne_zero
-#print axioms TetherStress.tethered_jacobi_fails
-#print axioms TetherStress.jacobiatorT_example_eq_zero_iff
-#print axioms TetherStress.gradB_directional
-#print axioms TetherStress.nestedT_eq_Bintegral
-#print axioms TetherStress.jacobiator_integral_counterexample
